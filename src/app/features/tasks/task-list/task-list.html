@@ -1,0 +1,39 @@
+<h3>Minhas Tarefas</h3>
+
+<div class="filters">
+
+<button (click)="filter='all'">Todas</button>
+<button (click)="filter='pending'">Pendentes</button>
+<button (click)="filter='completed'">Concluídas</button>
+
+</div>
+
+<p class="counter">
+Total de tarefas: {{ taskService.getTasks().length }}
+</p>
+
+<div *ngIf="tasks.length === 0">
+Nenhuma tarefa encontrada
+</div>
+
+<ul>
+
+<li *ngFor="let task of tasks">
+
+<input
+type="checkbox"
+[checked]="task.completed"
+(change)="toggleTask(task.id)"
+>
+
+<span [class.completed]="task.completed">
+{{task.title}}
+</span>
+
+<button (click)="deleteTask(task.id)">
+🗑
+</button>
+
+</li>
+
+</ul>
